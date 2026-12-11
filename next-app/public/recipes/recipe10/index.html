@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Receita 10 — React: Introdução ao JSX</title>
+   <style>
+      * {
+         box-sizing: border-box;
+         margin: 0;
+         padding: 0;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      }
+
+      body {
+         background-color: #f1f5f9;
+         color: #1e293b;
+         padding: 36px 20px;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+      }
+
+      .topbar, .container {
+         width: 100%;
+         max-width: 860px;
+      }
+
+      .topbar {
+         margin-bottom: 20px;
+      }
+
+      .back-link {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         text-decoration: none;
+         color: #2563eb;
+         font-weight: 600;
+         font-size: 14px;
+         padding: 8px 14px;
+         background: #ffffff;
+         border: 1px solid #e2e8f0;
+         border-radius: 8px;
+      }
+
+      .back-link:hover {
+         background-color: #eff6ff;
+      }
+
+      .card {
+         background-color: #ffffff;
+         border: 1px solid #e2e8f0;
+         border-radius: 12px;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+         padding: 28px;
+      }
+
+      h1 {
+         font-size: 26px;
+         color: #0f172a;
+         margin-bottom: 8px;
+      }
+
+      .subtitle {
+         color: #64748b;
+         font-size: 14px;
+         margin-bottom: 20px;
+      }
+
+      .actions {
+         display: flex;
+         gap: 12px;
+         flex-wrap: wrap;
+         margin-bottom: 20px;
+      }
+
+      .btn {
+         display: inline-block;
+         background-color: #2563eb;
+         color: #ffffff;
+         padding: 10px 20px;
+         border-radius: 8px;
+         font-size: 14px;
+         font-weight: 600;
+         border: none;
+         cursor: pointer;
+         text-decoration: none;
+         transition: background-color 0.2s ease;
+      }
+
+      .btn:hover {
+         background-color: #1d4ed8;
+      }
+
+      .btn-secondary {
+         background-color: #475569;
+      }
+
+      .btn-secondary:hover {
+         background-color: #334155;
+      }
+
+      table {
+         width: 100%;
+         border-collapse: collapse;
+         text-align: left;
+         border: 1px solid #e2e8f0;
+         border-radius: 8px;
+         overflow: hidden;
+      }
+
+      th {
+         background-color: #0f172a;
+         color: #f8fafc;
+         padding: 13px 16px;
+         font-size: 13px;
+         text-transform: uppercase;
+         letter-spacing: 0.05em;
+      }
+
+      td {
+         padding: 12px 16px;
+         border-bottom: 1px solid #f1f5f9;
+         font-size: 14px;
+         color: #334155;
+      }
+
+      tr:nth-child(even) {
+         background-color: #f8fafc;
+      }
+
+      tr:hover {
+         background-color: #eff6ff;
+      }
+
+      .placeholder {
+         padding: 20px;
+         border: 1px dashed #cbd5e1;
+         border-radius: 8px;
+         text-align: center;
+         color: #64748b;
+         font-size: 14px;
+      }
+   </style>
+</head>
+<body>
+   <div class="topbar">
+      <a class="back-link" href="/">← Voltar para Home</a>
+   </div>
+
+   <div class="container card">
+      <div class="actions">
+         <button id="btnCarregar" class="btn" type="button">Carregar Tabela de Bebidas</button>
+         <button id="btnLimpar" class="btn btn-secondary" type="button">Ocultar Tabela</button>
+      </div>
+      <div id="app">
+         <div class="placeholder">Clique em "Carregar Tabela de Bebidas" para renderizar o componente JSX.</div>
+      </div>
+   </div>
+
+   <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+   <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+   <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+
+   <script type="text/babel">
+      const bebidas = [
+         { id: 1, nome: "Havana", marca: "Engenho Anísio Santiago", origem: "Salinas - MG", teor: "47%" },
+         { id: 2, nome: "Samanaú", marca: "Cachaçaria Samanaú", origem: "Caicó - RN", teor: "42%" },
+         { id: 3, nome: "Serra Limpa", marca: "Engenho Serra Limpa", origem: "Duas Estradas - PB", teor: "45%" },
+         { id: 4, nome: "Caranguejo Ouro", marca: "Engenho Caranguejo", origem: "Serra Negra - PE", teor: "39%" },
+         { id: 5, nome: "Vale Verde", marca: "Alambique Vale Verde", origem: "Betim - MG", teor: "40%" }
+      ];
+
+      const Cabecalho = () => {
+         return (
+            <header>
+               <h1>Minha tabela de bebidas</h1>
+               <p className="subtitle">
+                  Receita 10 — Componentes funcionais com JSX transpilados pelo Babel e renderização sob demanda.
+               </p>
+            </header>
+         );
+      };
+
+      const TabelaBebidas = () => {
+         return (
+            <div>
+               <Cabecalho />
+               <table id="tabela">
+                  <thead>
+                     <tr>
+                        <th>Nome</th>
+                        <th>Marca</th>
+                        <th>Origem</th>
+                        <th>Teor Alcoólico</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {bebidas.map((bebida) => (
+                        <tr key={bebida.id}>
+                           <td>{bebida.nome}</td>
+                           <td>{bebida.marca}</td>
+                           <td>{bebida.origem}</td>
+                           <td>{bebida.teor}</td>
+                        </tr>
+                     ))}
+                  </tbody>
+               </table>
+            </div>
+         );
+      };
+
+      document.getElementById("btnCarregar").addEventListener("click", () => {
+         ReactDOM.render(<TabelaBebidas />, document.getElementById("app"));
+      });
+
+      document.getElementById("btnLimpar").addEventListener("click", () => {
+         ReactDOM.render(
+            <div className="placeholder">Tabela ocultada. Clique em "Carregar Tabela de Bebidas" para exibir novamente.</div>,
+            document.getElementById("app")
+         );
+      });
+   </script>
+</body>
+</html>

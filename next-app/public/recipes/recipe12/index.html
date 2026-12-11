@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Receita 12 — React: Propriedades e Desestruturação</title>
+   <style>
+      * {
+         box-sizing: border-box;
+         margin: 0;
+         padding: 0;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      }
+
+      body {
+         background-color: #f1f5f9;
+         color: #1e293b;
+         padding: 36px 20px;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+      }
+
+      .topbar, #app {
+         width: 100%;
+         max-width: 900px;
+      }
+
+      .topbar {
+         margin-bottom: 20px;
+      }
+
+      .back-link {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         text-decoration: none;
+         color: #2563eb;
+         font-weight: 600;
+         font-size: 14px;
+         padding: 8px 14px;
+         background: #ffffff;
+         border: 1px solid #e2e8f0;
+         border-radius: 8px;
+      }
+
+      .back-link:hover {
+         background-color: #eff6ff;
+      }
+
+      .card {
+         background-color: #ffffff;
+         border: 1px solid #e2e8f0;
+         border-radius: 12px;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+         padding: 28px;
+         margin-bottom: 24px;
+      }
+
+      h1 {
+         font-size: 24px;
+         color: #0f172a;
+         margin-bottom: 6px;
+      }
+
+      .subtitle {
+         color: #64748b;
+         font-size: 14px;
+         margin-bottom: 18px;
+      }
+
+      table {
+         width: 100%;
+         border-collapse: collapse;
+         text-align: left;
+         border: 1px solid #e2e8f0;
+         border-radius: 8px;
+         overflow: hidden;
+      }
+
+      th {
+         background-color: #0f172a;
+         color: #f8fafc;
+         padding: 13px 16px;
+         font-size: 13px;
+         text-transform: uppercase;
+         letter-spacing: 0.05em;
+      }
+
+      td {
+         padding: 12px 16px;
+         border-bottom: 1px solid #f1f5f9;
+         font-size: 14px;
+         color: #334155;
+      }
+
+      tr:nth-child(even) {
+         background-color: #f8fafc;
+      }
+
+      tr:hover {
+         background-color: #eff6ff;
+      }
+   </style>
+</head>
+<body>
+   <div class="topbar">
+      <a class="back-link" href="/">← Voltar para Home</a>
+   </div>
+
+   <div id="app"></div>
+
+   <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+   <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+   <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+
+   <script type="text/babel">
+      const TabelaBebidas = ({ titulo, subtitulo, cabecalhos, conteudo }) => {
+         return (
+            <section className="card">
+               <h1>{titulo}</h1>
+               {subtitulo && <p className="subtitle">{subtitulo}</p>}
+               <table>
+                  <thead>
+                     <tr>
+                        {cabecalhos.map((cabecalho, idx) => (
+                           <th key={idx}>{cabecalho}</th>
+                        ))}
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {conteudo.map((linha, linhaIdx) => (
+                        <tr key={linhaIdx}>
+                           {linha.map((celula, celulaIdx) => (
+                              <td key={celulaIdx}>{celula}</td>
+                           ))}
+                        </tr>
+                     ))}
+                  </tbody>
+               </table>
+            </section>
+         );
+      };
+
+      const cabecalhosCachacas = ["Nome", "Marca", "Origem"];
+      const conteudoCachacas = [
+         ["Havana", "Engenho Anísio Santiago", "Salinas - MG"],
+         ["Samanaú Prata", "Cachaçaria Samanaú", "Caicó - RN"],
+         ["Serra Limpa", "Engenho Serra Limpa", "Duas Estradas - PB"]
+      ];
+
+      const cabecalhosCervejas = ["Cerveja", "Estilo", "País", "IBU"];
+      const conteudoCervejas = [
+         ["Pilsner Urquell", "Bohemian Pilsner", "República Tcheca", "40"],
+         ["Guinness Draught", "Irish Dry Stout", "Irlanda", "45"],
+         ["Colorado Indica", "India Pale Ale", "Brasil", "45"],
+         ["Weihenstephaner Hefe", "Weissbier", "Alemanha", "14"]
+      ];
+
+      ReactDOM.render(
+         <div>
+            <TabelaBebidas
+               titulo="Minha tabela de cana (3 colunas)"
+               subtitulo="Receita 12 — Desestruturação de props ({ titulo, subtitulo, cabecalhos, conteudo }) com colunas dinâmicas."
+               cabecalhos={cabecalhosCachacas}
+               conteudo={conteudoCachacas}
+            />
+            <TabelaBebidas
+               titulo="Catálogo de cervejas artesanais (4 colunas)"
+               subtitulo="Mesmo componente reutilizado com quantidade flexível de colunas e linhas."
+               cabecalhos={cabecalhosCervejas}
+               conteudo={conteudoCervejas}
+            />
+         </div>,
+         document.getElementById("app")
+      );
+   </script>
+</body>
+</html>
