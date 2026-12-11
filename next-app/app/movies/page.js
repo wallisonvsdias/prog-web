@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const OMDB_API_KEY = process.env.OMDB_API_KEY || "f1cbc41e";
 
 export default async function MoviesPage({ searchParams }) {
@@ -59,7 +61,7 @@ export default async function MoviesPage({ searchParams }) {
       {movies.length > 0 && (
         <div className="movie-grid">
           {movies.map((m) => (
-            <article key={m.imdbID} className="movie-card">
+            <Link key={m.imdbID} href={`/movie/${m.imdbID}`} className="movie-card">
               {m.Poster && m.Poster !== "N/A" ? (
                 <img
                   src={m.Poster}
@@ -75,7 +77,7 @@ export default async function MoviesPage({ searchParams }) {
                   {m.Year} · {m.Type}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       )}
