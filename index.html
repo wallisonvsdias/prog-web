@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programação Web — Índice das Receitas (1 a 21)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="eyebrow">BSI · 4º Semestre · Programação Web</span>
+      <h1>Trilha de Receitas (1 a 21)</h1>
+      <p>
+        Portal central com acesso direto a todas as receitas da disciplina: HTML, CSS, JavaScript moderno,
+        React no navegador e aplicações Next.js com App Router.
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap" style="padding: 0 20px;">
+    <section class="controls" aria-label="Filtros e busca">
+      <div class="filter-group" role="tablist" aria-label="Filtrar por trilha">
+        <button class="filter-btn active" type="button" data-filter="all">Todas (21)</button>
+        <button class="filter-btn" type="button" data-filter="web">HTML, CSS &amp; JS (1–8)</button>
+        <button class="filter-btn" type="button" data-filter="react">React (9–12)</button>
+        <button class="filter-btn" type="button" data-filter="next">Next.js (13–21)</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Buscar receita por número ou tema..." aria-label="Buscar receita">
+      </div>
+    </section>
+  </div>
+
+  <main class="wrap">
+    <!-- Trilha 1: HTML, CSS & JS -->
+    <section class="track" data-track="web">
+      <div class="track-header">
+        <h2>HTML, CSS &amp; JavaScript (Receitas 1–8)</h2>
+        <span class="track-sub">Fundamentos da Web e programação assíncrona no navegador</span>
+      </div>
+      <div class="grid">
+        <article class="recipe-card" data-track="web" data-keywords="1 html basico tabelas links">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 1</span></div>
+            <h3><a class="primary-link" href="./recipe01/main.html">HTML básico</a></h3>
+            <p>Estrutura de documento, parágrafos, links externos e tabelas estilizadas.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="2 css basico estilo joao paraibano">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 2</span></div>
+            <h3><a class="primary-link" href="./recipe02/main.html">CSS básico</a></h3>
+            <p>Estilização de texto, versos, imagem e alinhamento com folha de estilos.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="3 javascript basico dom eventos">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 3</span></div>
+            <h3><a class="primary-link" href="./recipe03/exercise01.html">JavaScript básico</a></h3>
+            <p>Manipulação inicial do DOM, eventos de clique e exibição dinâmica na página.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+            <div class="extra-links">
+              <a href="./recipe03/exercise02.html">Ex. 2</a>
+              <a href="./recipe03/exercise.03.html">Ex. 3</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="4 javascript basico 2 arrays map">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 4</span></div>
+            <h3><a class="primary-link" href="./recipe04/main.html">JavaScript básico 2</a></h3>
+            <p>Transformação de listas com <code>map()</code> e geração de elementos HTML.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="5 arrow functions callbacks">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 5</span></div>
+            <h3><a class="primary-link" href="./recipe05/exercise01.html">Arrow functions e callbacks</a></h3>
+            <p>Funções anônimas de seta, ordenação e callbacks aplicados ao DOM.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+            <div class="extra-links">
+              <a href="./recipe05/exercise02.html">Ex. 2</a>
+              <a href="./recipe05/exercise03.html">Ex. 3</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="6 objetos json tabela">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 6</span></div>
+            <h3><a class="primary-link" href="./recipe06/index.html">Objetos JSON</a></h3>
+            <p>Modelagem de dados em objetos JSON e renderização tabular.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="7 fetch api tabela modular">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 7</span></div>
+            <h3><a class="primary-link" href="./recipe07/index.html">Fetch</a></h3>
+            <p>Consumo de API externa com <code>fetch()</code> e módulo reutilizável de tabela.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="web" data-keywords="8 promessas then catch async">
+          <div>
+            <div class="recipe-top"><span class="badge">Receita 8</span></div>
+            <h3><a class="primary-link" href="./recipe08/index.html">Promessas</a></h3>
+            <p>Encadeamento assíncrono com <code>then()</code> e tratamento de falhas com <code>catch()</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Trilha 2: React -->
+    <section class="track" data-track="react">
+      <div class="track-header">
+        <h2>React no Navegador (Receitas 9–12)</h2>
+        <span class="track-sub">Componentização progressiva com React 17 e Babel</span>
+      </div>
+      <div class="grid">
+        <article class="recipe-card" data-track="react" data-keywords="9 react primeiros passos createelement">
+          <div>
+            <div class="recipe-top"><span class="badge react">Receita 9</span></div>
+            <h3><a class="primary-link" href="./recipe09/index.html">React: primeiros passos</a></h3>
+            <p>Renderização com <code>ReactDOM.render</code> e tabela construída via <code>React.createElement</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="react" data-keywords="10 react jsx babel tabelabebidas">
+          <div>
+            <div class="recipe-top"><span class="badge react">Receita 10</span></div>
+            <h3><a class="primary-link" href="./recipe10/index.html">React: introdução ao JSX</a></h3>
+            <p>Transpilação JSX com Babel, componentes <code>Cabecalho</code> e <code>TabelaBebidas</code> sob clique.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="react" data-keywords="11 react componentes classes react.component">
+          <div>
+            <div class="recipe-top"><span class="badge react">Receita 11</span></div>
+            <h3><a class="primary-link" href="./recipe11/index.html">React: componentes com classes</a></h3>
+            <p>Classes que estendem <code>React.Component</code> com método <code>render()</code> e <code>this.props</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="react" data-keywords="12 react propriedades desestruturacao props">
+          <div>
+            <div class="recipe-top"><span class="badge react">Receita 12</span></div>
+            <h3><a class="primary-link" href="./recipe12/index.html">React: propriedades e desestruturação</a></h3>
+            <p>Desestruturação de props e tabela dinâmica para qualquer número de colunas e linhas.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir receita →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Trilha 3: Next.js -->
+    <section class="track" data-track="next">
+      <div class="track-header">
+        <h2>Next.js App Router (Receitas 13–21)</h2>
+        <span class="track-sub">Rotas, Server/Client Components, API Routes, Server Actions e SSG</span>
+      </div>
+
+      <div class="next-note">
+        <strong>Servidor Next.js:</strong> para abrir as rotas 13–21 abaixo, inicie a aplicação executando
+        <code>cd next-app &amp;&amp; npm run dev</code> (acessível em <code>http://localhost:3000</code>).
+      </div>
+
+      <div class="grid">
+        <article class="recipe-card" data-track="next" data-keywords="13 nextjs aplicacao paginas rota1 rota2">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 13</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/rota1" target="_blank" rel="noopener">Next.js: aplicação e páginas</a></h3>
+            <p>Setup do projeto Next.js App Router, rotas <code>/rota1</code> e <code>/rota2</code> e exports nomeados.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/rota1 ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="14 nextjs paginas componentes novarota mariaprea">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 14</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/novarota" target="_blank" rel="noopener">Next.js: páginas e componentes</a></h3>
+            <p>Componentes parametrizados (<code>MariaPrea</code>) e subrota em <code>/novarota/subrota</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/novarota ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="15 nextjs layouts links rootlayout">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 15</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/" target="_blank" rel="noopener">Next.js: layouts e links</a></h3>
+            <p><code>RootLayout</code> persistente com menu de navegação, layout aninhado e <code>next/link</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/ ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="16 data fetching omdb movies servidor">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 16</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/movies" target="_blank" rel="noopener">Data fetching I</a></h3>
+            <p>Server Component consultando a API OMDB via <code>searchParams</code> com pôsteres e filtros.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/movies ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="17 formulario pesquisa next/form moviesearch">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 17</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/movieSearch" target="_blank" rel="noopener">Formulário de pesquisa</a></h3>
+            <p>Formulário com <code>next/form</code> e filtros reutilizado no layout persistente de <code>/movies</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/movieSearch ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="18 client components usestate memo clientmovies1">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 18</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/clientMovies1" target="_blank" rel="noopener">Data fetching e Client Components</a></h3>
+            <p>Busca no navegador com <code>useState</code>, loading no botão e <code>MovieForm</code> memoizado.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/clientMovies1 ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="19 implementacao api route handler searchmovies">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 19</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/clientMoviesApi" target="_blank" rel="noopener">Implementação de API</a></h3>
+            <p>Endpoint <code>/api/searchMovies</code> no servidor protegendo a chave OMDB do navegador.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/clientMoviesApi ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="20 server actions use server searchmovies">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 20</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/clientServerMovies" target="_blank" rel="noopener">Server Actions</a></h3>
+            <p>Função <code>searchMovies</code> marcada com <code>'use server'</code> chamada direto do cliente.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/clientServerMovies ↗</span>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-track="next" data-keywords="21 rotas dinamicas geracao estatica ssg image loading">
+          <div>
+            <div class="recipe-top"><span class="badge next">Receita 21</span></div>
+            <h3><a class="primary-link" href="http://localhost:3000/movie/tt0095801" target="_blank" rel="noopener">Rotas dinâmicas e geração estática (SSG)</a></h3>
+            <p>Rota <code>/movie/[id]</code> com <code>generateStaticParams</code>, <code>loading.js</code> e <code>next/image</code>.</p>
+          </div>
+          <div class="card-footer">
+            <span class="open-label">Abrir em localhost:3000/movie/tt0095801 ↗</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      Nenhuma receita encontrada para o filtro ou termo digitado.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Trilha de Programação Web — Receitas 1 a 21 organizadas com Git Flow &amp; Conventional Commits.
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".recipe-card");
+    const tracks = document.querySelectorAll(".track");
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeTrack = "all";
+
+    function applyFilters() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const trackMatch = activeTrack === "all" || card.dataset.track === activeTrack;
+        const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+        const searchMatch = !term || text.includes(term);
+        const visible = trackMatch && searchMatch;
+
+        card.classList.toggle("hidden", !visible);
+        if (visible) visibleCount++;
+      });
+
+      tracks.forEach((trackSection) => {
+        const hasVisibleCard = trackSection.querySelectorAll(".recipe-card:not(.hidden)").length > 0;
+        trackSection.classList.toggle("hidden", !hasVisibleCard);
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTrack = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+  </script>
+</body>
+</html>
