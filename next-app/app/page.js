@@ -17,92 +17,84 @@ export function CardInfo({ titulo, descricao }) {
   );
 }
 
-const nextRecipes = [
+const recipes = [
+  { num: 1, title: "HTML básico", href: "/recipes/recipe01/main.html", external: true },
+  { num: 2, title: "CSS básico", href: "/recipes/recipe02/main.html", external: true },
   {
-    num: "Receita 13",
-    title: "Next.js: aplicação e páginas",
-    desc: "Rotas iniciais e exportações nomeadas reutilizadas em /rota1 e /rota2.",
-    href: "/rota1",
+    num: 3,
+    title: "JavaScript básico",
+    href: "/recipes/recipe03/exercise01.html",
+    external: true,
+    extras: [
+      { label: "Ex. 2", href: "/recipes/recipe03/exercise02.html" },
+      { label: "Ex. 3", href: "/recipes/recipe03/exercise.03.html" },
+    ],
   },
+  { num: 4, title: "JavaScript básico 2", href: "/recipes/recipe04/main.html", external: true },
   {
-    num: "Receita 14",
-    title: "Next.js: páginas e componentes",
-    desc: "Componentes parametrizados (MariaPrea) e subrotas em /novarota.",
-    href: "/novarota",
+    num: 5,
+    title: "Arrow functions e callbacks",
+    href: "/recipes/recipe05/exercise01.html",
+    external: true,
+    extras: [
+      { label: "Ex. 2", href: "/recipes/recipe05/exercise02.html" },
+      { label: "Ex. 3", href: "/recipes/recipe05/exercise03.html" },
+    ],
   },
-  {
-    num: "Receita 15",
-    title: "Next.js: layouts e links",
-    desc: "RootLayout persistente, layouts aninhados e navegação via next/link.",
-    href: "/",
-  },
-  {
-    num: "Receita 16",
-    title: "Data fetching I",
-    desc: "Busca de filmes na API OMDB no servidor via searchParams e pôsteres.",
-    href: "/movies",
-  },
-  {
-    num: "Receita 17",
-    title: "Formulário de pesquisa",
-    desc: "Componente Form do Next.js com filtros e layout compartilhado em /movies.",
-    href: "/movieSearch",
-  },
-  {
-    num: "Receita 18",
-    title: "Data fetching e Client Components",
-    desc: "Busca no cliente com useState, loading state e formulário memoizado.",
-    href: "/clientMovies1",
-  },
-  {
-    num: "Receita 19",
-    title: "Implementação de API",
-    desc: "Route Handler /api/searchMovies protegendo a API key no servidor.",
-    href: "/clientMoviesApi",
-  },
-  {
-    num: "Receita 20",
-    title: "Server Actions",
-    desc: "Ação searchMovies ('use server') chamada diretamente do cliente.",
-    href: "/clientServerMovies",
-  },
-  {
-    num: "Receita 21",
-    title: "Rotas dinâmicas e geração estática (SSG)",
-    desc: "Detalhes de filmes em /movie/[id] com generateStaticParams, loading.js e Image.",
-    href: "/movie/tt0095801",
-  },
+  { num: 6, title: "Objetos JSON", href: "/recipes/recipe06/index.html", external: true },
+  { num: 7, title: "Fetch", href: "/recipes/recipe07/index.html", external: true },
+  { num: 8, title: "Promessas", href: "/recipes/recipe08/index.html", external: true },
+  { num: 9, title: "React: primeiros passos", href: "/recipes/recipe09/index.html", external: true },
+  { num: 10, title: "React: introdução ao JSX", href: "/recipes/recipe10/index.html", external: true },
+  { num: 11, title: "React: componentes com classes", href: "/recipes/recipe11/index.html", external: true },
+  { num: 12, title: "React: propriedades e desestruturação", href: "/recipes/recipe12/index.html", external: true },
+  { num: 13, title: "Next.js: aplicação e páginas", href: "/rota1" },
+  { num: 14, title: "Next.js: páginas e componentes", href: "/novarota" },
+  { num: 15, title: "Next.js: layouts e links", href: "/receita15" },
+  { num: 16, title: "Data fetching I", href: "/movies" },
+  { num: 17, title: "Formulário de pesquisa", href: "/movieSearch" },
+  { num: 18, title: "Data fetching e Client Components", href: "/clientMovies1" },
+  { num: 19, title: "Implementação de API", href: "/clientMoviesApi" },
+  { num: 20, title: "Server Actions", href: "/clientServerMovies" },
+  { num: 21, title: "Rotas dinâmicas e geração estática (SSG)", href: "/movie/tt0095801" },
 ];
 
 export default function Home() {
   return (
     <div className="stack">
-      <section className="hero">
-        <h1>Viva Santana!</h1>
-        <p>
-          Portal das receitas 13 a 21 em Next.js App Router. Clique em qualquer receita abaixo para abrir sua rota.
-        </p>
-        <div className="link-demo">
-          <Link href="/novarota" className="btn">
-            Rota 1 (Next Link)
-          </Link>
-          <a href="/novarota" className="btn btn-outline">
-            Rota 1 (jeito antigo com &lt;a&gt;)
-          </a>
-        </div>
-      </section>
+      <div className="simple-header">
+        <h1>Programação Web — Receitas 1 a 21</h1>
+        <p>Clique em qualquer receita abaixo para abrir diretamente no mesmo site.</p>
+      </div>
 
-      <Saudacao texto="O menu superior está no RootLayout (Receita 15) e não recarrega ao usar <Link>." />
-
-      <section className="recipe-grid">
-        {nextRecipes.map((recipe) => (
-          <Link key={recipe.num} href={recipe.href} className="recipe-card">
+      <section className="simple-grid" aria-label="Lista de receitas">
+        {recipes.map((recipe) => (
+          <article key={recipe.num} className="simple-card">
             <div>
-              <span className="recipe-badge">{recipe.num}</span>
-              <h3>{recipe.title}</h3>
-              <p>{recipe.desc}</p>
+              <span className="recipe-badge">Receita {recipe.num}</span>
+              <h2>
+                {recipe.external ? (
+                  <a href={recipe.href} className="simple-card-link">
+                    {recipe.title}
+                  </a>
+                ) : (
+                  <Link href={recipe.href} className="simple-card-link">
+                    {recipe.title}
+                  </Link>
+                )}
+              </h2>
             </div>
-          </Link>
+
+            {recipe.extras && (
+              <div className="simple-extras">
+                {recipe.extras.map((extra) => (
+                  <a key={extra.href} href={extra.href}>
+                    {extra.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
         ))}
       </section>
     </div>
