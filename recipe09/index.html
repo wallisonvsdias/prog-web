@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Receita 9 — React: Primeiros Passos</title>
+   <style>
+      * {
+         box-sizing: border-box;
+         margin: 0;
+         padding: 0;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      }
+
+      body {
+         background-color: #f1f5f9;
+         color: #1e293b;
+         padding: 36px 20px;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+      }
+
+      .topbar {
+         width: 100%;
+         max-width: 820px;
+         margin-bottom: 20px;
+      }
+
+      .back-link {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         text-decoration: none;
+         color: #2563eb;
+         font-weight: 600;
+         font-size: 14px;
+         padding: 8px 14px;
+         background: #ffffff;
+         border: 1px solid #e2e8f0;
+         border-radius: 8px;
+         transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .back-link:hover {
+         background-color: #eff6ff;
+         border-color: #bfdbfe;
+      }
+
+      .card {
+         width: 100%;
+         max-width: 820px;
+         background-color: #ffffff;
+         border: 1px solid #e2e8f0;
+         border-radius: 12px;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+         padding: 28px;
+      }
+
+      .subtitle {
+         color: #64748b;
+         font-size: 14px;
+         margin-bottom: 20px;
+      }
+
+      #my-heading {
+         font-size: 28px;
+         color: #0f172a;
+         margin-bottom: 8px;
+      }
+
+      #my-heading em {
+         color: #2563eb;
+         font-style: italic;
+      }
+
+      table {
+         width: 100%;
+         border-collapse: collapse;
+         text-align: left;
+         margin-top: 16px;
+         border-radius: 8px;
+         overflow: hidden;
+         border: 1px solid #e2e8f0;
+      }
+
+      th {
+         background-color: #0f172a;
+         color: #f8fafc;
+         padding: 13px 16px;
+         font-size: 13px;
+         text-transform: uppercase;
+         letter-spacing: 0.05em;
+      }
+
+      td {
+         padding: 12px 16px;
+         border-bottom: 1px solid #f1f5f9;
+         font-size: 14px;
+         color: #334155;
+      }
+
+      tr:last-child td {
+         border-bottom: none;
+      }
+
+      tr:nth-child(even) {
+         background-color: #f8fafc;
+      }
+
+      tr:hover {
+         background-color: #f1f5f9;
+      }
+   </style>
+</head>
+<body>
+   <div class="topbar">
+      <a class="back-link" href="../index.html">← Voltar para Home</a>
+   </div>
+
+   <div id="app" class="card"></div>
+
+   <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+   <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+
+   <script>
+      const e = React.createElement;
+
+      const cabecalho = e(
+         "h1",
+         { id: "my-heading" },
+         e("span", null, "React ", e("em", null, "é muito")),
+         " massa!"
+      );
+
+      const descricao = e(
+         "p",
+         { className: "subtitle" },
+         "Receita 9 — Hierarquia de elementos e tabela fixa construída apenas com React.createElement (sem JSX)."
+      );
+
+      const tabelaBebidas = e(
+         "table",
+         { id: "tabela-bebidas" },
+         e(
+            "thead",
+            null,
+            e(
+               "tr",
+               null,
+               e("th", null, "Bebida"),
+               e("th", null, "Engenho / Marca"),
+               e("th", null, "Origem"),
+               e("th", null, "Teor Alcoólico")
+            )
+         ),
+         e(
+            "tbody",
+            null,
+            e(
+               "tr",
+               null,
+               e("td", null, "Havana"),
+               e("td", null, "Engenho Anísio Santiago"),
+               e("td", null, "Salinas - MG"),
+               e("td", null, "47%")
+            ),
+            e(
+               "tr",
+               null,
+               e("td", null, "Serra Limpa"),
+               e("td", null, "Engenho Serra Limpa"),
+               e("td", null, "Duas Estradas - PB"),
+               e("td", null, "45%")
+            ),
+            e(
+               "tr",
+               null,
+               e("td", null, "Samanaú Prata"),
+               e("td", null, "Cachaçaria Samanaú"),
+               e("td", null, "Caicó - RN"),
+               e("td", null, "42%")
+            ),
+            e(
+               "tr",
+               null,
+               e("td", null, "Ypióca Ouro"),
+               e("td", null, "Grupo Ypióca"),
+               e("td", null, "Maranguape - CE"),
+               e("td", null, "39%")
+            )
+         )
+      );
+
+      ReactDOM.render(
+         e("div", null, cabecalho, descricao, tabelaBebidas),
+         document.getElementById("app")
+      );
+   </script>
+</body>
+</html>
