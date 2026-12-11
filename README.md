@@ -2,10 +2,15 @@
 
 Site único em **Next.js (App Router)** reunindo todas as **21 receitas** da trilha de **Programação Web** (BSI · 4º Semestre), com página Home simples direcionando diretamente para cada receita numerada.
 
-## Como Executar (Site Único)
+## Estrutura do Projeto
+
+- `app/` — Página Home (`/`) e receitas 13 a 21 no Next.js App Router
+- `public/recipes/` — Receitas estáticas 1 a 12 (HTML, CSS, JS e React via CDN)
+- `next.config.mjs` & `package.json` — Configuração na raiz única do repositório
+
+## Como Executar
 
 ```bash
-cd next-app
 npm install
 npm run dev
 ```
@@ -15,14 +20,13 @@ Acesse **http://localhost:3000** — a página inicial lista da **Receita 1** at
 Para build e servidor de produção:
 
 ```bash
-cd next-app
 npm run build
 npm run start
 ```
 
 ## Mapeamento das Receitas na Home (`/`)
 
-- **Receitas 1–12** (HTML, CSS, JS e React via CDN): servidas estaticamente em `/recipes/recipe01/...` até `/recipes/recipe12/index.html` (mantendo também as pastas originais `recipe01/`–`recipe12/` na raiz do repositório).
+- **Receitas 1–12** (HTML, CSS, JS e React via CDN): servidas estaticamente em `/recipes/recipe01/...` até `/recipes/recipe12/index.html`.
 - **Receita 13**: `/rota1` (e `/rota2`) — aplicação, páginas e exportações nomeadas.
 - **Receita 14**: `/novarota` (e `/novarota/subrota`) — componentes parametrizados.
 - **Receita 15**: `/receita15` — `RootLayout`, layouts aninhados e `next/link`.
@@ -33,4 +37,4 @@ npm run start
 - **Receita 20**: `/clientServerMovies` — Server Action `searchMovies` (`'use server'`).
 - **Receita 21**: `/movie/[id]` (ex.: `/movie/tt0095801`) — Rotas dinâmicas, SSG (`generateStaticParams`), `loading.js` e `next/image`.
 
-> **Nota:** As rotas de filmes utilizam a API da OMDB. Você pode definir `OMDB_API_KEY` (servidor) e `NEXT_PUBLIC_OMDB_API_KEY` (cliente) em `next-app/.env.local` se desejar usar uma chave própria.
+> **Nota:** As rotas de filmes utilizam a API da OMDB. Você pode definir `OMDB_API_KEY` (servidor) e `NEXT_PUBLIC_OMDB_API_KEY` (cliente) em `.env.local` se desejar usar uma chave própria.

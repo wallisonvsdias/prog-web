@@ -4,3 +4,4 @@ out/
 .env*.local
 *.log
 npm-debug.log*
+AGENTS.md
