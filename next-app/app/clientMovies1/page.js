@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useCallback, useState } from "react";
 
 const OMDB_API_KEY = process.env.NEXT_PUBLIC_OMDB_API_KEY || "f1cbc41e";
@@ -110,10 +111,14 @@ export function MovieTable({ movies }) {
         <tbody>
           {movies.map((m) => (
             <tr key={m.imdbID}>
-              <td>{m.Title}</td>
+              <td>
+                <Link href={`/movie/${m.imdbID}`}>{m.Title}</Link>
+              </td>
               <td>{m.Year}</td>
               <td>{m.Type}</td>
-              <td>{m.imdbID}</td>
+              <td>
+                <Link href={`/movie/${m.imdbID}`}>{m.imdbID}</Link>
+              </td>
             </tr>
           ))}
         </tbody>

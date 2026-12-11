@@ -1,6 +1,7 @@
 "use client";
 
 import Form from "next/form";
+import Link from "next/link";
 import { useState } from "react";
 import { searchMovies } from "../actions/movieActions";
 
@@ -92,10 +93,14 @@ export function MovieTable({ movies }) {
         <tbody>
           {movies.map((m) => (
             <tr key={m.imdbID}>
-              <td>{m.Title}</td>
+              <td>
+                <Link href={`/movie/${m.imdbID}`}>{m.Title}</Link>
+              </td>
               <td>{m.Year}</td>
               <td>{m.Type}</td>
-              <td>{m.imdbID}</td>
+              <td>
+                <Link href={`/movie/${m.imdbID}`}>{m.imdbID}</Link>
+              </td>
             </tr>
           ))}
         </tbody>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 export default function ClientMoviesApiPage() {
@@ -83,7 +84,7 @@ export default function ClientMoviesApiPage() {
       {movies.length > 0 && (
         <div className="movie-grid">
           {movies.map((m) => (
-            <article key={m.imdbID} className="movie-card">
+            <Link key={m.imdbID} href={`/movie/${m.imdbID}`} className="movie-card">
               {m.Poster && m.Poster !== "N/A" ? (
                 <img
                   src={m.Poster}
@@ -99,7 +100,7 @@ export default function ClientMoviesApiPage() {
                   {m.Year} · {m.Type}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       )}
