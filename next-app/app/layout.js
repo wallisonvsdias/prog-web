@@ -2,21 +2,9 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata = {
-  title: "Programação Web — Next.js",
-  description: "Receitas 13 a 21 da trilha de Programação Web",
+  title: "Programação Web — Receitas 1 a 21",
+  description: "Site único com todas as receitas 1 a 21 da trilha de Programação Web",
 };
-
-const navItems = [
-  { href: "/", label: "Início" },
-  { href: "/rota1", label: "Rota 1" },
-  { href: "/novarota", label: "Nova Rota" },
-  { href: "/movies", label: "Movies (SSR)" },
-  { href: "/movieSearch", label: "MovieSearch" },
-  { href: "/clientMovies1", label: "Client Movies" },
-  { href: "/clientMoviesApi", label: "Client + API" },
-  { href: "/clientServerMovies", label: "Server Actions" },
-  { href: "/movie/tt0095801", label: "Filme SSG" },
-];
 
 export default function RootLayout({ children }) {
   console.log("montando layout");
@@ -27,14 +15,10 @@ export default function RootLayout({ children }) {
         <header className="navbar">
           <div className="navbar-inner">
             <Link href="/" className="brand">
-              Programação Web <span>· Next.js</span>
+              Programação Web <span>· Receitas 1–21</span>
             </Link>
-            <nav className="nav-links" aria-label="Navegação principal">
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
+            <nav className="nav-links" aria-label="Voltar para Home">
+              <Link href="/">← Home</Link>
             </nav>
           </div>
         </header>
